@@ -61,9 +61,10 @@ video{display:block;height:min(94dvh,177.77vw);width:auto;aspect-ratio:9/16}
 const dialog=document.querySelector('dialog'),video=document.querySelector('video')
 function show(name,next=[]){
  if(!dialog.open)dialog.showModal()
- video.src=name+'.mp4'
+ video.poster=name+'.jpg'
+ video.src=name+'-web.mp4'
  video.onended=()=>next.length?show(next[0],next.slice(1)):dialog.close()
- video.play().catch(()=>{})
+ video.play().catch(()=>{if(dialog.open)video.controls=true})
 }
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>show(c.dataset.film))
 document.querySelector('#both').onclick=()=>show('common-room',['airplane','sunday'])
