@@ -40,27 +40,33 @@ video{display:block;height:min(94dvh,177.77vw);width:auto;aspect-ratio:9/16}
 .close{position:absolute;right:12px;top:12px;border-radius:50%;width:42px;height:42px;background:#111c;color:white;font-size:28px;line-height:1}
 @media(max-width:960px){body{width:90%}main{grid-template-columns:1fr;gap:48px;padding:50px 0}h1{font-size:clamp(70px,12vw,110px)}p{max-width:29em}.credit{font-size:14px}.caption{margin-top:14px}.badge{font-size:14px}}
 @media(max-width:560px){.credit{font-size:12px}.brand{gap:8px;font-size:21px}.badge{padding:10px;font-size:12px;gap:6px}.badge:before{border-width:5px 0 5px 8px}.caption{font-size:14px;flex-wrap:wrap;gap:6px}time{padding:3px 5px}footer{font-size:12px}main{padding:40px 0;gap:36px}.play{padding:16px 20px}h1{font-size:20vw}p{font-size:16px;margin-bottom:24px}}
+.films{grid-template-columns:repeat(3,1fr);align-items:start}
+.caption{flex-wrap:wrap;gap:6px;font-size:clamp(14px,1vw,18px)}
+#common-room{scroll-margin:20px}
+@media(min-width:961px){main{grid-template-columns:34% 62%}h1{font-size:min(6.95vw,125px)}}
+@media(max-width:680px){.films{grid-template-columns:1fr 1fr}#common-room{grid-column:1/-1;width:min(100%,340px);justify-self:center;margin-bottom:14px}}
 </style></head>
 <body><header><div class="brand"><span class="mark"></span>Syed Builds</div></header>
 <main><section><div class="small">Selected projects</div>
 <h1>Syed <em>Builds.</em></h1>
-<p>I’m Syed Taqqeeulla. I build things with code and design. Here are two short films I made with both.</p>
-<button class="play" id="both">Play both <span>0:25</span></button></section>
+<p>I’m Syed Taqqeeulla. I build things with code and design. Here are three short films I made with both.</p>
+<button class="play" id="both">Play all <span>37.5s</span></button></section>
 <section aria-label="Films" class="films">
+<button class="card" id="common-room" data-film="common-room"><span class="poster"><img src="common-room.jpg" alt="Common Room Theme Party tickets"><span class="badge">Play film</span></span><span class="caption">Common Room <time>Concept</time></span></button>
 <button class="card" data-film="airplane"><span class="poster"><img src="airplane.jpg" alt="A glowing miniature city under an airplane mode switch"><span class="badge">Play film</span></span><span class="caption">Airplane Mode IRL <time>12.5s</time></span></button>
 <button class="card" data-film="sunday"><span class="poster"><img src="sunday.jpg" alt="Sunday coffee in a red bag with a golden sunrise"><span class="badge">Play film</span></span><span class="caption">Sunday Coffee <time>12.5s</time></span></button></section></main>
 <footer><span>© Syed Taqqeeulla</span></footer>
 <dialog aria-label="Film player"><video controls playsinline preload="none"></video><button class="close" aria-label="Close film">×</button></dialog>
 <script>
 const dialog=document.querySelector('dialog'),video=document.querySelector('video')
-function show(name,next=false){
+function show(name,next=[]){
  if(!dialog.open)dialog.showModal()
  video.src=name+'.mp4'
- video.onended=()=>next?show('sunday'):dialog.close()
+ video.onended=()=>next.length?show(next[0],next.slice(1)):dialog.close()
  video.play().catch(()=>{})
 }
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>show(c.dataset.film))
-document.querySelector('#both').onclick=()=>show('airplane',true)
+document.querySelector('#both').onclick=()=>show('common-room',['airplane','sunday'])
 document.querySelector('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
